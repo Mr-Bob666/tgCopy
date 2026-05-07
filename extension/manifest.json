@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "头哥copy",
+  "version": "1.1.10",
+  "description": "适配头歌/educoder 官网和校园内网，解除代码编辑器复制、粘贴、右键和文本选择限制。",
+  "permissions": ["activeTab", "scripting", "clipboardRead", "clipboardWrite"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "https://www.educoder.net/*",
+    "https://data.educoder.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/tasks/*",
+        "http://*/classrooms/*",
+        "https://*/tasks/*",
+        "https://*/classrooms/*",
+        "https://www.educoder.net/*"
+      ],
+      "css": ["style.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/tasks/*",
+        "http://*/classrooms/*",
+        "https://*/tasks/*",
+        "https://*/classrooms/*",
+        "https://www.educoder.net/*"
+      ],
+      "js": ["shim.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "头哥copy"
+  }
+}

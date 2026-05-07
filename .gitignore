@@ -1,0 +1,6 @@
+*.zip
+*.html
+*.user.js
+
+.DS_Store
+Thumbs.db
